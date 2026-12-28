@@ -153,13 +153,16 @@
         mode = "n";
         action = ''
           function()
-            vim.b.disableFormatSave = not vim.b.disableFormatSave
-            if vim.b.disableFormatSave then
-              vim.notify('Format on save: off (buffer)', vim.log.levels.WARN, { title = 'Format' })
-            elseif vim.g.formatsave then
+            -- The buffer value overrides the global one; nil means "use global".
+            local enabled = vim.b.nvf_format_save
+            if enabled == nil then
+              enabled = vim.g.nvf_format_save
+            end
+            vim.b.nvf_format_save = not enabled
+            if vim.b.nvf_format_save then
               vim.notify('Format on save: on (buffer)', vim.log.levels.INFO, { title = 'Format' })
             else
-              vim.notify('Format on save: on (buffer), but off globally', vim.log.levels.WARN, { title = 'Format' })
+              vim.notify('Format on save: off (buffer)', vim.log.levels.WARN, { title = 'Format' })
             end
           end
         '';

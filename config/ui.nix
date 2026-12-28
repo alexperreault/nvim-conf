@@ -6,9 +6,17 @@ in
   vim = {
     theme = {
       enable = true;
-      name = "tokyonight";
-      style = "moon";
-      transparent = true;
+      default = "tokyonight";
+      themes.tokyonight = {
+        enable = true;
+        setupOpts = {
+          style = "moon";
+          transparent = true;
+          # nvf turns plugin highlights off unless enabled one by one, and has no
+          # option for some of them (fzf-lua, illuminate, rainbow-delimiters).
+          plugins.all = true;
+        };
+      };
     };
 
     # Increase visibility of line numbers

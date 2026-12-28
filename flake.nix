@@ -5,7 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nvf = {
-      url = "github:notashelf/nvf";
+      # Release branch: gets backported fixes, no breaking changes.
+      url = "github:notashelf/nvf/release/26.12";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -20,8 +21,6 @@
     let
       systems = [
         "aarch64-darwin"
-        "x86_64-darwin"
-        "aarch64-linux"
         "x86_64-linux"
       ];
 
